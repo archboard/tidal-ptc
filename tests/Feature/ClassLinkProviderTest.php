@@ -78,6 +78,16 @@ it('syncs schools with string sourced ids and skips deleted ones', function () {
         ->and(School::first()->sis_key)->toBe("{$this->tenant->id}|sch-a");
 });
 
+it('syncs schools whose identifier exceeds the 32-bit integer range', function () {
+    fakeOneRoster(['/schools' => ['orgs' => [
+        ['sourcedId' => '12', 'status' => 'active', 'name' => 'ClassLink HS', 'identifier' => '123456789123'],
+    ]]]);
+
+    $this->provider->syncSchools();
+
+    expect(School::first()->school_number)->toBe(123456789123);
+});
+
 it('pages through results until a short page', function () {
     $page = fn (int $from, int $count) => ['orgs' => array_map(
         fn (int $i) => ['sourcedId' => "s{$i}", 'name' => "School {$i}"],
