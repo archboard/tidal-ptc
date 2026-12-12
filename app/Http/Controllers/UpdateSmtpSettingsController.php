@@ -19,7 +19,7 @@ class UpdateSmtpSettingsController extends Controller
     {
         $data = $request->validate($this->smtpRules());
 
-        $tenant->smtp_config = is_array($data) ? collect($data) : collect();
+        $tenant->smtp_config = collect($data);
         $tenant->save();
         ActivityEvent::smtp_updated->log($tenant);
 
