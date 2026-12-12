@@ -19,6 +19,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Uri;
 
 /**
  * Roster sync over OneRoster 1.2 using OAuth2 client credentials.
@@ -552,9 +553,9 @@ class ClassLinkProvider implements SisProvider
      */
     protected function origin(): string
     {
-        $url = parse_url($this->config('url'));
+        $url = Uri::of($this->config('url'));
 
-        return $url['scheme'].'://'.$url['host'].(isset($url['port']) ? ':'.$url['port'] : '');
+        return $url->scheme().'://'.$url->host().($url->port() ? ':'.$url->port() : '');
     }
 
     protected function makeSisKey(string $sisId): string
