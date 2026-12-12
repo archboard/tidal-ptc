@@ -69,7 +69,9 @@ it('forbids starting a connect without permission', function () {
 });
 
 it('lets admins start a connect', function () {
+    Http::fake();
     $this->asCloud();
+    config(['services.auth_broker.machine_token' => 'machine-secret']);
     logIn();
     fullPermissions();
     $this->get(route('classlink.connect'))->assertRedirectContains('broker.test');
@@ -218,14 +220,31 @@ it('requires a license to connect on a self-hosted install', function () {
     Http::assertNothingSent();
 });
 
-it('skips registration when connecting on cloud', function () {
+it('registers the tenant origins with the broker before connecting on cloud', function () {
     Http::fake();
     $this->asCloud();
+    config(['services.auth_broker.machine_token' => 'machine-secret']);
     logIn();
     fullPermissions();
 
-    $this->get(route('classlink.connect'))->assertRedirectContains('broker.test');
-    Http::assertNothingSent();
+    $this->get(route('classlink.connect'))->assertRedirectContains('broker.test/tidal-ptc/classlink/start');
+
+    Http::assertSent(fn ($request) => $request->method() === 'PUT'
+        && $request->url() === 'https://broker.test/api/apps/tidal-ptc/origins'
+        && $request['license'] === $this->tenant->license
+        && $request['origin'] === "https://{$this->tenant->domain}");
+});
+
+it('does not connect when the cloud origin sync fails', function () {
+    Http::fake(['https://broker.test/*' => Http::response('unknown cloud license', 422)]);
+    $this->asCloud();
+    config(['services.auth_broker.machine_token' => 'machine-secret']);
+    logIn();
+    fullPermissions();
+
+    $this->get(route('classlink.connect'))
+        ->assertRedirect(route('settings.tenant.edit'))
+        ->assertSessionHas('error', fn ($error) => str_contains($error, 'unknown cloud license'));
 });
 
 it('shares the connected ClassLink tenant on the settings page', function () {

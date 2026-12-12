@@ -126,16 +126,33 @@ final class Tenant extends TenantBase
             return;
         }
 
-        $origins = fn (array $attributes): array => collect([$attributes['domain'] ?? null, $attributes['custom_domain'] ?? null])
+        $current = $deleted ? [] : $this->brokerOrigins();
+
+        SyncBrokerOrigins::dispatch($license, $current, array_values(array_diff(self::originsFrom($before), $current)))
+            ->afterCommit();
+    }
+
+    /**
+     * The origins this tenant signs in from through the auth broker.
+     *
+     * @return array<int, string>
+     */
+    public function brokerOrigins(): array
+    {
+        return self::originsFrom($this->getAttributes());
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     * @return array<int, string>
+     */
+    private static function originsFrom(array $attributes): array
+    {
+        return collect([$attributes['domain'] ?? null, $attributes['custom_domain'] ?? null])
             ->filter()
             ->map(fn (string $host) => "https://{$host}")
             ->values()
             ->all();
-
-        $current = $deleted ? [] : $origins($this->getAttributes());
-
-        SyncBrokerOrigins::dispatch($license, $current, array_values(array_diff($origins($before), $current)))
-            ->afterCommit();
     }
 
     /**
