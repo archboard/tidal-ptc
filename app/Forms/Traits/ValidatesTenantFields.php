@@ -37,7 +37,6 @@ trait ValidatesTenantFields
             ],
             Sis::CLASS_LINK => [
                 'sis_config.url' => ['required', 'url'],
-                'sis_config.token_url' => ['required', 'url'],
                 'sis_config.client_id' => ['required', 'string'],
                 'sis_config.client_secret' => ['required', 'string'],
             ],

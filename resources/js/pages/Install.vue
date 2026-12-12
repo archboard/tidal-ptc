@@ -70,16 +70,7 @@
               <InputField
                 v-model="inertiaForm.sis_config.url"
                 :error="inertiaForm.errors['sis_config.url']"
-                :label="__('OneRoster base URL')"
-                type="url"
-                required
-              />
-            </div>
-            <div class="md:col-span-6">
-              <InputField
-                v-model="inertiaForm.sis_config.token_url"
-                :error="inertiaForm.errors['sis_config.token_url']"
-                :label="__('Token URL')"
+                :label="__('ClassLink endpoint URL')"
                 type="url"
                 required
               />
@@ -162,7 +153,6 @@ const inertiaForm = useForm({
   sis_provider: props.sisProvider,
   sis_config: {
     url: props.sisConfig?.url ?? '',
-    token_url: props.sisConfig?.token_url ?? '',
     client_id: props.sisConfig?.client_id ?? '',
     client_secret: props.sisConfig?.client_secret ?? '',
   },

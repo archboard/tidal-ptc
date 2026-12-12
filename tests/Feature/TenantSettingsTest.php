@@ -166,7 +166,6 @@ function classLinkSettings(array $config = []): array
         'sis_provider' => Sis::CLASS_LINK->value,
         'sis_config' => [
             'url' => 'https://oneroster.test/ims/oneroster/rostering/v1p2',
-            'token_url' => 'https://oneroster.test/token',
             'client_id' => 'new-id',
             'client_secret' => 'new-secret',
             ...$config,

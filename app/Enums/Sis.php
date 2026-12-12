@@ -74,7 +74,6 @@ enum Sis: string
                 $config->get('client_id') &&
                 $config->get('client_secret'),
             self::CLASS_LINK => $config->get('url') &&
-                $config->get('token_url') &&
                 $config->get('client_id') &&
                 $config->get('client_secret'),
         };

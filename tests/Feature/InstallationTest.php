@@ -161,7 +161,6 @@ it('does not need uuids for a ClassLink config', function () {
         'sis_provider' => 'class link',
         'sis_config' => [
             'url' => 'https://oneroster.test/ims/oneroster/rostering/v1p2',
-            'token_url' => 'https://oneroster.test/token',
             'client_id' => 'plain-id',
             'client_secret' => 'plain-secret',
         ],
@@ -176,12 +175,15 @@ it('does not need uuids for a ClassLink config', function () {
     Queue::assertPushed(SyncSchools::class);
 });
 
-it('requires a token url for a ClassLink config', function () {
+it('requires a OneRoster base url for a ClassLink config', function () {
     removeSisConfig();
 
     $this->asSelfHosted()
-        ->post(route('install'), powerSchoolInstallationRequest(['sis_provider' => 'class link']))
-        ->assertSessionHasErrors('sis_config.token_url');
+        ->post(route('install'), powerSchoolInstallationRequest([
+            'sis_provider' => 'class link',
+            'sis_config' => ['client_id' => 'plain-id', 'client_secret' => 'plain-secret'],
+        ]))
+        ->assertSessionHasErrors('sis_config.url');
 });
 
 it('still requires uuids for a PowerSchool config', function () {

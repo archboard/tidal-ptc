@@ -40,7 +40,6 @@ class ClassLinkProvider implements SisProvider
     {
         return (bool) (
             $this->config('url') &&
-            $this->config('token_url') &&
             $this->config('client_id') &&
             $this->config('client_secret')
         );
@@ -516,7 +515,7 @@ class ClassLinkProvider implements SisProvider
     protected function request(string $path, array $query = []): Response
     {
         return $this->client()
-            ->get(rtrim($this->config('url'), '/').$path, $query)
+            ->get($this->origin().'/ims/oneroster/rostering/v1p2'.$path, $query)
             ->throw();
     }
 
@@ -535,7 +534,7 @@ class ClassLinkProvider implements SisProvider
 
         $response = Http::asForm()
             ->withBasicAuth($this->config('client_id'), $this->config('client_secret'))
-            ->post($this->config('token_url'), [
+            ->post($this->origin().'/token', [
                 'grant_type' => 'client_credentials',
                 'scope' => self::SCOPES,
             ])
@@ -545,6 +544,17 @@ class ClassLinkProvider implements SisProvider
         Cache::put($key, $token, max((int) $response->json('expires_in', 3060) - 60, 1));
 
         return $token;
+    }
+
+    /**
+     * The roster server's scheme and host. ClassLink shows districts only this endpoint URL,
+     * and serves OneRoster 1.2 and its tokens at fixed paths under it.
+     */
+    protected function origin(): string
+    {
+        $url = parse_url($this->config('url'));
+
+        return $url['scheme'].'://'.$url['host'].(isset($url['port']) ? ':'.$url['port'] : '');
     }
 
     protected function makeSisKey(string $sisId): string

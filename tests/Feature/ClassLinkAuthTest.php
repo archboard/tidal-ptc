@@ -86,7 +86,7 @@ it('logs in staff and guardians as the account of their user type', function (Us
 
 it('finds the user by sis id when the tenant roster comes from ClassLink', function () {
     $this->tenant->update(['sis_provider' => Sis::CLASS_LINK, 'sis_config' => [
-        'url' => 'https://oneroster.test/rostering', 'token_url' => 'https://oneroster.test/token', 'client_id' => 'id', 'client_secret' => 'secret',
+        'url' => 'https://oneroster.test/rostering', 'client_id' => 'id', 'client_secret' => 'secret',
     ]]);
     $this->member->update(['sis_id' => 'sourced-1', 'email' => 'other@example.com']);
 

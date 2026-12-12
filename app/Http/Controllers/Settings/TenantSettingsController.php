@@ -42,7 +42,7 @@ class TenantSettingsController extends Controller
                 'allow_oidc_login' => $tenant->allow_oidc_login,
                 'classlink_tenant_id' => $tenant->classlink_tenant_id,
             ],
-            'classLinkConfig' => $isClassLink ? $tenant->sis_config->only(['url', 'token_url', 'client_id']) : [],
+            'classLinkConfig' => $isClassLink ? $tenant->sis_config->only(['url', 'client_id']) : [],
             'hasClassLinkSecret' => $isClassLink && filled($tenant->sis_config->get('client_secret')),
             'isCloud' => config('app.cloud'),
             'schoolLimit' => config('app.cloud') ? $tenant->school_limit : null,

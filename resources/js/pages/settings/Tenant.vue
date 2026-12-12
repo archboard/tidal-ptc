@@ -40,16 +40,7 @@
                 <InputField
                   v-model="tenantForm.sis_config.url"
                   :error="tenantForm.errors['sis_config.url']"
-                  :label="__('OneRoster base URL')"
-                  type="url"
-                  required
-                />
-              </div>
-              <div v-if="tenantForm.sis_provider === 'class link'" class="md:col-span-6">
-                <InputField
-                  v-model="tenantForm.sis_config.token_url"
-                  :error="tenantForm.errors['sis_config.token_url']"
-                  :label="__('Token URL')"
+                  :label="__('ClassLink endpoint URL')"
                   type="url"
                   required
                 />
@@ -282,7 +273,6 @@ const tenantForm = useForm({
   sis_provider: props.tenant.sis_provider,
   sis_config: {
     url: props.classLinkConfig.url ?? '',
-    token_url: props.classLinkConfig.token_url ?? '',
     client_id: props.classLinkConfig.client_id ?? '',
     client_secret: '',
   },

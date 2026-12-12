@@ -42,8 +42,7 @@ beforeEach(function () {
     $this->tenant->update([
         'sis_provider' => Sis::CLASS_LINK,
         'sis_config' => [
-            'url' => ROSTER.'/',
-            'token_url' => 'https://oneroster.test/token',
+            'url' => 'https://oneroster.test',
             'client_id' => 'cid',
             'client_secret' => 'secret',
         ],
@@ -173,6 +172,16 @@ it('refreshes a single user from the roster', function () {
     $this->provider->syncUser($user);
 
     expect($user->fresh()->first_name)->toBe('Renamed');
+});
+
+it('ignores any path pasted after the endpoint host', function () {
+    fakeOneRoster(['/schools' => ['orgs' => []]]);
+    $this->tenant->update(['sis_config' => [...$this->tenant->sis_config, 'url' => ROSTER.'/']]);
+
+    (new ClassLinkProvider($this->tenant->fresh()))->getAllSchools();
+
+    Http::assertSent(fn (Request $request) => $request->url() === 'https://oneroster.test/token');
+    Http::assertSent(fn (Request $request) => str_starts_with($request->url(), ROSTER.'/schools?'));
 });
 
 it('reports whether it is configured', function () {
