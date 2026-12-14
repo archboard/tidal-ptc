@@ -550,5 +550,6 @@
     "ClassLink endpoint URL": "عنوان نقطة نهاية ClassLink",
     "ClassLink Client ID": "معرّف عميل ClassLink",
     "ClassLink Client Secret": "سر عميل ClassLink",
-    "Leave blank to keep the current secret.": "اتركه فارغًا للاحتفاظ بالسر الحالي."
+    "Leave blank to keep the current secret.": "اتركه فارغًا للاحتفاظ بالسر الحالي.",
+    "These settings only sync rosters. To let staff and guardians sign in with ClassLink, connect ClassLink too.": "هذه الإعدادات تقوم بمزامنة القوائم فقط. للسماح للموظفين وأولياء الأمور بتسجيل الدخول باستخدام ClassLink، قم بربط ClassLink أيضًا."
 }

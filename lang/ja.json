@@ -550,5 +550,6 @@
     "ClassLink endpoint URL": "ClassLink エンドポイント URL",
     "ClassLink Client ID": "ClassLink クライアント ID",
     "ClassLink Client Secret": "ClassLink クライアントシークレット",
-    "Leave blank to keep the current secret.": "現在のシークレットを維持するには空欄のままにしてください。"
+    "Leave blank to keep the current secret.": "現在のシークレットを維持するには空欄のままにしてください。",
+    "These settings only sync rosters. To let staff and guardians sign in with ClassLink, connect ClassLink too.": "これらの設定は名簿の同期のみを行います。スタッフと保護者が ClassLink でサインインできるようにするには、ClassLink も接続してください。"
 }

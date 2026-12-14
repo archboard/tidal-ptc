@@ -550,5 +550,6 @@
     "ClassLink endpoint URL": "URL del endpoint de ClassLink",
     "ClassLink Client ID": "ID de cliente de ClassLink",
     "ClassLink Client Secret": "Secreto de cliente de ClassLink",
-    "Leave blank to keep the current secret.": "Déjelo en blanco para conservar el secreto actual."
+    "Leave blank to keep the current secret.": "Déjelo en blanco para conservar el secreto actual.",
+    "These settings only sync rosters. To let staff and guardians sign in with ClassLink, connect ClassLink too.": "Esta configuración solo sincroniza las listas. Para que el personal y los tutores inicien sesión con ClassLink, conecte también ClassLink."
 }

@@ -62,6 +62,12 @@
                   :required="!hasClassLinkSecret"
                 />
               </div>
+              <div v-if="tenantForm.sis_provider === 'class link' && !tenant.classlink_tenant_id" class="md:col-span-6">
+                <SimpleAlert level="warning" not-dismissible>
+                  {{ __('These settings only sync rosters. To let staff and guardians sign in with ClassLink, connect ClassLink too.') }}
+                  <AppLink is="a" href="/auth/classlink/connect">{{ __('Connect ClassLink') }}</AppLink>
+                </SimpleAlert>
+              </div>
               <div class="md:col-span-6">
                 <CheckboxField
                   v-model="tenantForm.allow_password_auth"

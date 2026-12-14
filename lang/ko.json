@@ -550,5 +550,6 @@
     "ClassLink endpoint URL": "ClassLink 엔드포인트 URL",
     "ClassLink Client ID": "ClassLink 클라이언트 ID",
     "ClassLink Client Secret": "ClassLink 클라이언트 시크릿",
-    "Leave blank to keep the current secret.": "현재 시크릿을 유지하려면 비워 두세요."
+    "Leave blank to keep the current secret.": "현재 시크릿을 유지하려면 비워 두세요.",
+    "These settings only sync rosters. To let staff and guardians sign in with ClassLink, connect ClassLink too.": "이 설정은 명단만 동기화합니다. 직원과 보호자가 ClassLink로 로그인할 수 있도록 하려면 ClassLink도 연결하세요."
 }

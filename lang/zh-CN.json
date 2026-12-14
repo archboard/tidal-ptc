@@ -550,5 +550,6 @@
     "ClassLink endpoint URL": "ClassLink 端点 URL",
     "ClassLink Client ID": "ClassLink 客户端 ID",
     "ClassLink Client Secret": "ClassLink 客户端密钥",
-    "Leave blank to keep the current secret.": "留空以保留当前密钥。"
+    "Leave blank to keep the current secret.": "留空以保留当前密钥。",
+    "These settings only sync rosters. To let staff and guardians sign in with ClassLink, connect ClassLink too.": "这些设置仅同步名册。要让教职员工和监护人使用 ClassLink 登录，还需要连接 ClassLink。"
 }
