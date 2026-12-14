@@ -180,6 +180,12 @@ it('tells the login page whether ClassLink is connected', function (?string $id,
     $this->get('/login')->assertInertia(fn ($page) => $page->where('tenant.allow_classlink_login', $expected));
 })->with([['district-1', true], [null, false]]);
 
+it('only offers PowerSchool sign-in when PowerSchool is the SIS', function (Sis $sis, bool $expected) {
+    $this->tenant->update(['sis_provider' => $sis, 'allow_oidc_login' => true]);
+
+    $this->get('/login')->assertInertia(fn ($page) => $page->where('tenant.allow_oidc_login', $expected));
+})->with([[Sis::PS, true], [Sis::CLASS_LINK, false]]);
+
 it('registers a self-hosted origin before connecting', function () {
     Http::fake(['https://broker.test/api/apps/tidal-ptc/registrations' => Http::response([], 201)]);
     $this->asSelfHosted();

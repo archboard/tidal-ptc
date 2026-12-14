@@ -6,6 +6,7 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
+use App\Enums\Sis;
 use App\Enums\UserType;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
@@ -82,7 +83,12 @@ class FortifyServiceProvider extends ServiceProvider
             return inertia('Auth/Login', [
                 'title' => $title,
                 'tenant' => ($tenant = Tenant::current())
-                    ? [...$tenant->only(['allow_oidc_login', 'allow_password_auth']), 'allow_classlink_login' => filled($tenant->classlink_tenant_id)]
+                    ? [
+                        'allow_password_auth' => $tenant->allow_password_auth,
+                        // The OIDC button signs in through PowerSchool, so it only works when PowerSchool is the SIS
+                        'allow_oidc_login' => $tenant->allow_oidc_login && $tenant->sis_provider === Sis::PS,
+                        'allow_classlink_login' => filled($tenant->classlink_tenant_id),
+                    ]
                     : new \stdClass,
                 'status' => session('status'),
                 'userTypes' => UserType::passwordSelectOptions(),

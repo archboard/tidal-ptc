@@ -84,7 +84,7 @@ Admins, teachers and guardians select the **Tidal PTC** link in PowerSchool's he
 
 ### From the Tidal PTC login page (OpenID Connect)
 
-When **Allow OpenID Connect login** is on in [tenant settings](/district-admin/tenant-settings/) (it is on by default), the login page shows **Sign in with PowerSchool**. It starts at `/auth/powerschool/oidc/authenticate`, and PowerSchool returns the user to `/auth/powerschool/oidc`. Each user is synced from PowerSchool after signing in.
+When PowerSchool is the **SIS data provider** and **Allow OpenID Connect login** is on in [tenant settings](/district-admin/tenant-settings/) (it is on by default), the login page shows **Sign in with PowerSchool**. It starts at `/auth/powerschool/oidc/authenticate`, and PowerSchool returns the user to `/auth/powerschool/oidc`. Each user is synced from PowerSchool after signing in.
 
 <Screenshot name="login" alt="Tidal PTC login page with only the Sign in with PowerSchool button" />
 
