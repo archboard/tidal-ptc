@@ -11,12 +11,12 @@
     "@headlessui-float/vue": "^0.15.1",
     "@headlessui/vue": "^1.7.23",
     "@heroicons/vue": "^2.2",
-    "@inertiajs/vue3": "^3.8.0",
+    "@inertiajs/vue3": "^3.12.0",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-vue": "^6.1",
     "@vueuse/core": "^15.1",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "cross-env": "^10.1",
     "dayjs": "^1.11.23",
     "just-clone": "^6.2.0",
@@ -27,21 +27,21 @@
     "just-safe-get": "^4.2.0",
     "just-throttle": "^4.2.0",
     "just-unique": "^4.2.0",
-    "laravel-echo": "^2.5.0",
+    "laravel-echo": "^2.6.4",
     "laravel-vite-plugin": "^3.2",
     "laravel-vue-i18n": "^2.9.0",
     "nanoid": "^6.0.2",
     "nprogress": "^0.2.0",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "pusher-js": "^8.6.0",
-    "qs": "^6.16.0",
+    "qs": "^6.17.2",
     "tailwindcss": "^4.3.3",
-    "vite": "^8.4.2",
-    "vue": "^3.5.47"
+    "vite": "^8.4.5",
+    "vue": "^3.5.48"
   },
   "dependencies": {
-    "@fullcalendar/vue3": "^7.1.5",
-    "playwright": "^1.65.2",
+    "@fullcalendar/vue3": "^7.2.0",
+    "playwright": "1.65.2",
     "temporal-polyfill": "^1.0.9"
   }
 }
