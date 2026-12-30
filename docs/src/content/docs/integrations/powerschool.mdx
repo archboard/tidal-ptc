@@ -73,6 +73,8 @@ Tidal PTC always answers with HTTP 200 and reports the outcome in the response b
 
 People sign in with their PowerSchool accounts in one of two ways. Both need the tenant's PowerSchool URL, client ID and secret; until they're set, the sign-in routes show "SIS is not configured. Please contact your systems administrator."
 
+The tenant's PowerSchool URL must be the `https://` address people use to open PowerSchool. Sign-ins from any other PowerSchool address are refused.
+
 ### From PowerSchool (OpenID)
 
 Admins, teachers and guardians select the **Tidal PTC** link in PowerSchool's header (or the admin left navigation). In the parent portal, the link is in the **Applications** panel. PowerSchool signs them in to Tidal PTC through `/auth/powerschool/openid`.

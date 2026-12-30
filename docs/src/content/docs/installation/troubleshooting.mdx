@@ -84,6 +84,15 @@ See [PowerSchool](/integrations/powerschool/).
 
 The PowerSchool sign-in routes show "SIS is not configured. Please contact your systems administrator." until the tenant has a PowerSchool URL, client ID and secret. Finish the [installer](/installation/first-run/), or check the PowerSchool fields on the tenant.
 
+## PowerSchool sign-in shows an error or 403
+
+Tidal PTC only accepts sign-ins from the PowerSchool URL saved on the tenant. Its scheme, hostname and port must match the address people use to open PowerSchool.
+
+- **403 from the Tidal PTC link in PowerSchool**: PowerSchool was opened at a different address than the saved one.
+- **Error from "Sign in with PowerSchool" on the login page**: the saved URL must start with `https://`, and PowerSchool must report that same address in its OpenID Connect configuration (`/oauth2/.well-known/openid-configuration`). The app log records the reason.
+
+Enabling the plugin again in PowerSchool saves the URL PowerSchool registers with.
+
 ## "No authentication methods are available."
 
 The login page shows this when both password sign-in and PowerSchool sign-in are turned off for the tenant. Sign in with the **Tidal PTC** link in PowerSchool's header instead, then turn one on under **Allow password authentication** or **Allow OpenID Connect login** on the [tenant settings](/district-admin/tenant-settings/) page.
