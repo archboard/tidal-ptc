@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@fullcalendar/vue3": "^7.2.0",
-    "playwright": "^1.66.1",
+    "playwright": "1.65.2",
     "temporal-polyfill": "^1.0.9"
   }
 }
