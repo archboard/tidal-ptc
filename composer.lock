@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4188868cb4b2ace04094d16073a304b5",
+    "content-hash": "952e7911ecbffa995636b022153ff1b1",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -914,6 +914,81 @@
             "time": "2023-08-08T05:53:35+00:00"
         },
         {
+            "name": "firebase/php-jwt",
+            "version": "v7.3.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/googleapis/php-jwt.git",
+                "reference": "3fa0862d301f0a84395ae359332315206ae64bf3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/3fa0862d301f0a84395ae359332315206ae64bf3",
+                "reference": "3fa0862d301f0a84395ae359332315206ae64bf3",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.0"
+            },
+            "require-dev": {
+                "guzzlehttp/guzzle": "^7.4||^8.0",
+                "phpfastcache/phpfastcache": "^9.2",
+                "phpseclib/phpseclib": "^3.0||^4.0.1",
+                "phpspec/prophecy-phpunit": "^2.2",
+                "phpunit/phpunit": "^9.5",
+                "psr/cache": "^2.0||^3.0",
+                "psr/http-client": "^1.0",
+                "psr/http-factory": "^1.0"
+            },
+            "suggest": {
+                "ext-sodium": "Support EdDSA (Ed25519) signatures",
+                "paragonie/sodium_compat": "Support EdDSA (Ed25519) signatures when libsodium is not present",
+                "phpseclib/phpseclib": "Support PS256 (RSASSA-PSS) signatures"
+            },
+            "type": "library",
+            "extra": {
+                "component": {
+                    "id": "jwt",
+                    "path": "Jwt",
+                    "entry": "README.md",
+                    "target": "googleapis/php-jwt.git"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Firebase\\JWT\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Neuman Vong",
+                    "email": "neuman+pear@twilio.com",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Anant Narayanan",
+                    "email": "anant@php.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "A simple library to encode and decode JSON Web Tokens (JWT) in PHP. Should conform to the current spec.",
+            "homepage": "https://github.com/googleapis/php-jwt",
+            "keywords": [
+                "jwt",
+                "php"
+            ],
+            "support": {
+                "issues": "https://github.com/googleapis/php-jwt/issues",
+                "source": "https://github.com/googleapis/php-jwt/tree/v7.3.1"
+            },
+            "time": "2026-12-16T02:48:32+00:00",
+            "published-time": "2026-12-16T02:57:56+00:00"
+        },
+        {
             "name": "fruitcake/php-cors",
             "version": "v1.4.0",
             "source": {
@@ -1106,31 +1181,33 @@
         },
         {
             "name": "grantholle/laravel-powerschool-auth",
-            "version": "3.3.0",
+            "version": "4.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/grantholle/laravel-powerschool-auth.git",
-                "reference": "230658169f6a030cdc180a6b1cc90359ff5a8418"
+                "reference": "812eb653dbf2b2f8585d2ac2c415183f77f5ec70"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/grantholle/laravel-powerschool-auth/zipball/230658169f6a030cdc180a6b1cc90359ff5a8418",
-                "reference": "230658169f6a030cdc180a6b1cc90359ff5a8418",
+                "url": "https://api.github.com/repos/grantholle/laravel-powerschool-auth/zipball/812eb653dbf2b2f8585d2ac2c415183f77f5ec70",
+                "reference": "812eb653dbf2b2f8585d2ac2c415183f77f5ec70",
                 "shasum": ""
             },
             "require": {
                 "ext-curl": "*",
                 "ext-json": "*",
                 "ext-libxml": "*",
+                "ext-openssl": "*",
+                "firebase/php-jwt": "^7.0",
+                "grantholle/pear-net-url2": "^4.0.1",
                 "grantholle/pear-openid": "^2.0",
-                "illuminate/http": "^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
-                "illuminate/support": "^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
-                "php": "^8.2",
-                "spatie/url": "^2.0"
+                "illuminate/http": "^12.0|^13.0",
+                "illuminate/support": "^12.0|^13.0",
+                "php": "^8.5"
             },
             "require-dev": {
-                "orchestra/testbench": "^7.0|^8.0|^9.0|^10.0|^11.0",
-                "spatie/ray": "^1.33"
+                "larastan/larastan": "^3.16",
+                "orchestra/testbench": "^10.0|^11.0"
             },
             "type": "library",
             "extra": {
@@ -1161,9 +1238,10 @@
             ],
             "support": {
                 "issues": "https://github.com/grantholle/laravel-powerschool-auth/issues",
-                "source": "https://github.com/grantholle/laravel-powerschool-auth/tree/3.3.0"
+                "source": "https://github.com/grantholle/laravel-powerschool-auth/tree/4.0.1"
             },
-            "time": "2026-09-10T02:06:29+00:00"
+            "time": "2026-12-30T09:15:30+00:00",
+            "published-time": "2026-12-30T09:17:37+00:00"
         },
         {
             "name": "grantholle/laravel-timezone",
@@ -1414,16 +1492,16 @@
         },
         {
             "name": "grantholle/pear-net-url2",
-            "version": "4.0.0",
+            "version": "4.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/grantholle/pear-net-url2.git",
-                "reference": "e20c5bd5a8e8dcab1c46cfc18ee7a3f4427a45de"
+                "reference": "80f9087be25f52c93bb365073ae8a2f705a2d5b4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/grantholle/pear-net-url2/zipball/e20c5bd5a8e8dcab1c46cfc18ee7a3f4427a45de",
-                "reference": "e20c5bd5a8e8dcab1c46cfc18ee7a3f4427a45de",
+                "url": "https://api.github.com/repos/grantholle/pear-net-url2/zipball/80f9087be25f52c93bb365073ae8a2f705a2d5b4",
+                "reference": "80f9087be25f52c93bb365073ae8a2f705a2d5b4",
                 "shasum": ""
             },
             "require": {
@@ -1474,7 +1552,8 @@
                 "issues": "https://github.com/grantholle/pear-net-url2/issues",
                 "source": "https://github.com/grantholle/pear-net-url2"
             },
-            "time": "2023-02-15T09:41:44+00:00"
+            "time": "2026-12-30T09:12:49+00:00",
+            "published-time": "2026-12-30T09:13:00+00:00"
         },
         {
             "name": "grantholle/pear-openid",
@@ -6905,57 +6984,6 @@
             "time": "2026-12-03T10:08:34+00:00"
         },
         {
-            "name": "spatie/macroable",
-            "version": "2.1.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/spatie/macroable.git",
-                "reference": "2967f69810ba4df158391665c0850010b9d1507c"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/spatie/macroable/zipball/2967f69810ba4df158391665c0850010b9d1507c",
-                "reference": "2967f69810ba4df158391665c0850010b9d1507c",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.3"
-            },
-            "require-dev": {
-                "pestphp/pest": "^4",
-                "phpunit/phpunit": "^12"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Spatie\\Macroable\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Freek Van der Herten",
-                    "email": "freek@spatie.be",
-                    "homepage": "https://spatie.be",
-                    "role": "Developer"
-                }
-            ],
-            "description": "A trait to dynamically add methods to a class",
-            "homepage": "https://github.com/spatie/macroable",
-            "keywords": [
-                "macroable",
-                "spatie"
-            ],
-            "support": {
-                "issues": "https://github.com/spatie/macroable/issues",
-                "source": "https://github.com/spatie/macroable/tree/2.1.0"
-            },
-            "time": "2026-01-30T17:13:34+00:00"
-        },
-        {
             "name": "spatie/php-structure-discoverer",
             "version": "2.4.4",
             "source": {
@@ -7033,68 +7061,6 @@
                 }
             ],
             "time": "2026-06-15T07:14:32+00:00"
-        },
-        {
-            "name": "spatie/url",
-            "version": "2.4.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/spatie/url.git",
-                "reference": "93a51db743cdec22b081c64593e193887c9cd395"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/spatie/url/zipball/93a51db743cdec22b081c64593e193887c9cd395",
-                "reference": "93a51db743cdec22b081c64593e193887c9cd395",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.0",
-                "psr/http-message": "^1.0 || ^2.0",
-                "spatie/macroable": "^1.0 || ^2.0"
-            },
-            "require-dev": {
-                "pestphp/pest": "^1.21"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Spatie\\Url\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Sebastian De Deyne",
-                    "email": "sebastian@spatie.be",
-                    "homepage": "https://spatie.be",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Parse, build and manipulate URL's",
-            "homepage": "https://github.com/spatie/url",
-            "keywords": [
-                "spatie",
-                "url"
-            ],
-            "support": {
-                "issues": "https://github.com/spatie/url/issues",
-                "source": "https://github.com/spatie/url/tree/2.4.0"
-            },
-            "funding": [
-                {
-                    "url": "https://spatie.be/open-source/support-us",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/spatie",
-                    "type": "github"
-                }
-            ],
-            "time": "2024-03-08T11:35:19+00:00"
         },
         {
             "name": "spomky-labs/aes-key-wrap",
@@ -15067,7 +15033,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-04T09:27:29+00:00"
+            "time": "2026-12-04T09:27:29+00:00",
+            "published-time": "2026-12-04T09:28:08+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -16999,5 +16966,5 @@
         "ext-zip": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
