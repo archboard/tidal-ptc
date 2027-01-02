@@ -88,7 +88,7 @@ The PowerSchool sign-in routes show "SIS is not configured. Please contact your 
 
 Tidal PTC only accepts sign-ins from the PowerSchool URL saved on the tenant. Its scheme, hostname and port must match the address people use to open PowerSchool.
 
-- **403 from the Tidal PTC link in PowerSchool**: PowerSchool was opened at a different address than the saved one.
+- **403 from the Tidal PTC link in PowerSchool**: PowerSchool was opened at a different address than the saved one, or it didn't send the user's ID (`usersDCID` for admins and teachers, `dcid` for guardians).
 - **Error from "Sign in with PowerSchool" on the login page**: the saved URL must start with `https://`, and PowerSchool must report that same address in its OpenID Connect configuration (`/oauth2/.well-known/openid-configuration`). The app log records the reason.
 
 Enabling the plugin again in PowerSchool saves the URL PowerSchool registers with.
