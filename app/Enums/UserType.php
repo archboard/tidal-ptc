@@ -59,9 +59,13 @@ enum UserType: string
     public function getSisKeyFromData(Collection $data): string
     {
         $tenant = Tenant::current() ?? new Tenant;
-        $id = $data->get('usersDCID') ??
-            $data->get('ps_dcid') ??
-            $data->get('dcid');
+        // Never fall back from usersDCID to dcid: for staff they identify different records,
+        // and the user can remove attributes from an OpenID request
+        $id = $this === self::staff
+            ? $data->get('usersDCID') ?? $data->get('ps_dcid')
+            : $data->get('ps_dcid') ?? $data->get('dcid');
+
+        abort_if(blank($id), 403);
 
         return "{$tenant->id}|{$this->value}|{$id}";
     }

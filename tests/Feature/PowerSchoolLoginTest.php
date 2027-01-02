@@ -33,6 +33,14 @@ function expectSisSync(User $user): void
     $provider->shouldReceive('syncUser')->once()->withArgs(fn (User $synced) => $synced->is($user));
 }
 
+function acceptOpenIdSignature(): void
+{
+    // Verifying the signature calls PowerSchool outside Laravel's HTTP client
+    partialMock(PowerSchoolOpenIdLoginController::class)
+        ->shouldAllowMockingProtectedMethods()
+        ->shouldReceive('authVerified')->once()->andReturnTrue();
+}
+
 function openIdAssertionUrl(string $server, array $attributes = []): string
 {
     $fields = [
@@ -43,7 +51,7 @@ function openIdAssertionUrl(string $server, array $attributes = []): string
         'response_nonce' => now()->toIso8601ZuluString().'abc',
     ];
 
-    $types = ['usertype' => 'type', 'dcid' => 'id', 'email' => 'email'];
+    $types = ['usertype' => 'type', 'dcid' => 'id', 'usersDCID' => 'usersDCID', 'email' => 'email'];
 
     foreach ($attributes as $name => $value) {
         $fields["ext1.type.$name"] = "http://powerschool.com/entity/{$types[$name]}";
@@ -108,10 +116,7 @@ it('logs in with OpenID Connect through the tenant PowerSchool server', function
 it('logs in a guardian with the attributes PowerSchool signed over OpenID', function () {
     $user = powerSchoolUser(UserType::guardian, 7);
     expectSisSync($user);
-    // Verifying the signature calls PowerSchool outside Laravel's HTTP client
-    partialMock(PowerSchoolOpenIdLoginController::class)
-        ->shouldAllowMockingProtectedMethods()
-        ->shouldReceive('authVerified')->once()->andReturnTrue();
+    acceptOpenIdSignature();
 
     $this->get(openIdAssertionUrl('https://ps.test', [
         'usertype' => 'guardian',
@@ -122,6 +127,35 @@ it('logs in a guardian with the attributes PowerSchool signed over OpenID', func
     $this->assertAuthenticatedAs($user);
     expect($user->fresh()->email)->toBe('parent@example.com');
 });
+
+it('logs in staff over OpenID by usersDCID and not dcid', function () {
+    $user = powerSchoolUser(UserType::staff, 42);
+    powerSchoolUser(UserType::staff, 7);
+    acceptOpenIdSignature();
+
+    $this->get(openIdAssertionUrl('https://ps.test', [
+        'usertype' => 'staff',
+        'dcid' => '7',
+        'usersDCID' => '42',
+        'email' => 'ada@example.com',
+    ]))->assertRedirect('/');
+
+    $this->assertAuthenticatedAs($user);
+});
+
+it('refuses OpenID sign-in without the id for the user type', function (UserType $type, array $attributes) {
+    powerSchoolUser($type, 7);
+    acceptOpenIdSignature();
+
+    $this->get(openIdAssertionUrl('https://ps.test', $attributes))->assertForbidden();
+
+    $this->assertGuest();
+    $this->assertDatabaseCount('users', 1);
+})->with([
+    'staff without usersDCID' => [UserType::staff, ['usertype' => 'staff', 'dcid' => '7']],
+    'staff with a blank usersDCID' => [UserType::staff, ['usertype' => 'staff', 'dcid' => '7', 'usersDCID' => '']],
+    'guardian without dcid' => [UserType::guardian, ['usertype' => 'guardian', 'usersDCID' => '7']],
+]);
 
 it('refuses OpenID from a server other than the tenant PowerSchool', function (string $url) {
     $this->get($url)->assertForbidden();
