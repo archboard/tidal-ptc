@@ -43,7 +43,10 @@ function openIdAssertionUrl(string $server, array $attributes = []): string
         'response_nonce' => now()->toIso8601ZuluString().'abc',
     ];
 
+    $types = ['usertype' => 'type', 'dcid' => 'id', 'email' => 'email'];
+
     foreach ($attributes as $name => $value) {
+        $fields["ext1.type.$name"] = "http://powerschool.com/entity/{$types[$name]}";
         $fields["ext1.value.$name"] = $value;
     }
 

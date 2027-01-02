@@ -13,7 +13,7 @@
     "ext-pdo": "*",
     "ext-redis": "*",
     "ext-zip": "*",
-    "grantholle/laravel-powerschool-auth": "^4.0.1",
+    "grantholle/laravel-powerschool-auth": "^4.0.2",
     "grantholle/laravel-timezone": "^1.0",
     "grantholle/powerschool-api": "^4.0",
     "guzzlehttp/guzzle": "^7.0.1",

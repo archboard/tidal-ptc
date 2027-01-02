@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "952e7911ecbffa995636b022153ff1b1",
+    "content-hash": "f3aee3fd7d330c920e5bffccd0246307",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1198,16 +1198,16 @@
         },
         {
             "name": "grantholle/laravel-powerschool-auth",
-            "version": "4.0.1",
+            "version": "4.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/grantholle/laravel-powerschool-auth.git",
-                "reference": "812eb653dbf2b2f8585d2ac2c415183f77f5ec70"
+                "reference": "fc62e09bcf928918c7b7ee177797081f5b628cbf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/grantholle/laravel-powerschool-auth/zipball/812eb653dbf2b2f8585d2ac2c415183f77f5ec70",
-                "reference": "812eb653dbf2b2f8585d2ac2c415183f77f5ec70",
+                "url": "https://api.github.com/repos/grantholle/laravel-powerschool-auth/zipball/fc62e09bcf928918c7b7ee177797081f5b628cbf",
+                "reference": "fc62e09bcf928918c7b7ee177797081f5b628cbf",
                 "shasum": ""
             },
             "require": {
@@ -1255,10 +1255,10 @@
             ],
             "support": {
                 "issues": "https://github.com/grantholle/laravel-powerschool-auth/issues",
-                "source": "https://github.com/grantholle/laravel-powerschool-auth/tree/4.0.1"
+                "source": "https://github.com/grantholle/laravel-powerschool-auth/tree/4.0.2"
             },
-            "time": "2026-12-30T09:15:30+00:00",
-            "published-time": "2026-12-30T09:17:37+00:00"
+            "time": "2027-01-02T05:45:44+00:00",
+            "published-time": "2027-01-02T05:53:32+00:00"
         },
         {
             "name": "grantholle/laravel-timezone",
